@@ -115,9 +115,11 @@
     </button>
     <ul class="nav-links" id="nav-links">
       <li><a href="#learn">Learn</a></li>
+      <li><a href="#alphabet-garden">Alphabets</a></li>
       <li><a href="#games">Games</a></li>
-      <li><a href="#reading">Reading Zone</a></li>
       <li><a href="#story-theatre">Theatre</a></li>
+      <li><a href="#rhyme-zone">Poems</a></li>
+      <li><a href="#reading">Reading Zone</a></li>
       <li><a href="#rewards">Rewards</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -333,20 +335,53 @@
               <option value="0">🦁 Lion</option>
               <option value="1">🐘 Elephant</option>
               <option value="2">🐒 Monkey</option>
+              <option value="3">🦒 Giraffe</option>
+              <option value="4">🐯 Tiger</option>
+              <option value="5">🐼 Panda</option>
             </optgroup>
             <optgroup label="Fruits">
-              <option value="3">🍎 Apple</option>
-              <option value="4">🍌 Banana</option>
-              <option value="5">🍓 Strawberry</option>
+              <option value="6">🍎 Apple</option>
+              <option value="7">🍌 Banana</option>
+              <option value="8">🍓 Strawberry</option>
+              <option value="9">🍊 Orange</option>
+              <option value="10">🍇 Grapes</option>
+              <option value="11">🍉 Watermelon</option>
             </optgroup>
             <optgroup label="Birds">
-              <option value="6">🦅 Eagle</option>
-              <option value="7">🦉 Owl</option>
-              <option value="8">🦜 Parrot</option>
+              <option value="12">🦅 Eagle</option>
+              <option value="13">🦉 Owl</option>
+              <option value="14">🦜 Parrot</option>
+              <option value="15">🐧 Penguin</option>
+              <option value="16">🦚 Peacock</option>
+              <option value="17">🦩 Flamingo</option>
+            </optgroup>
+            <optgroup label="Colors">
+              <option value="18">🔴 Red</option>
+              <option value="19">🔵 Blue</option>
+              <option value="20">🟢 Green</option>
+              <option value="21">🟡 Yellow</option>
+            </optgroup>
+            <optgroup label="Shapes">
+              <option value="22">⭕ Circle</option>
+              <option value="23">⬛ Square</option>
+              <option value="24">🔺 Triangle</option>
+              <option value="25">⭐ Star</option>
             </optgroup>
           </select>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== ALPHABET GARDEN (interactive letters & words) ===== -->
+  <section class="section alphabet-section" id="alphabet-garden">
+    <div class="section-header reveal">
+      <span class="section-tag">🔤 Alphabet Garden</span>
+      <h2 class="section-title">Tap and Learn Letters!</h2>
+      <p class="section-sub">Tap on any card to hear the letters and learn the words.</p>
+    </div>
+    <div class="alphabet-grid reveal" id="alphabet-grid">
+      <!-- Generated Dynamically by JS -->
     </div>
   </section>
 
@@ -372,6 +407,41 @@
       </div>
       <div class="reading-content" id="reading-content">
         <!-- Loaded by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POEM BOX (RHYME ZONE) ===== -->
+  <section class="section poems-section" id="rhyme-zone">
+    <div class="section-header reveal">
+      <span class="section-tag">🎵 Rhyme Zone</span>
+      <h2 class="section-title">Sing and Learn!</h2>
+      <p class="section-sub">Enjoy beautiful rhymes in English and Hindi with animations and read-aloud!</p>
+    </div>
+    
+    <div class="poems-container reveal">
+      <!-- Language Selector Tabs -->
+      <div class="poem-tabs">
+        <button class="poem-tab-btn active" id="poem-tab-english" onclick="switchPoemLanguage('english')">🇬🇧 English Rhymes</button>
+        <button class="poem-tab-btn" id="poem-tab-hindi" onclick="switchPoemLanguage('hindi')">🇮🇳 Hindi Rhymes</button>
+      </div>
+
+      <div class="poem-layout">
+        <!-- Sidebar with Poem Names -->
+        <div class="poem-sidebar" id="poem-sidebar">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Stage/Screen showing the active poem -->
+        <div class="poem-display">
+          <div class="poem-controls">
+            <button class="poem-ctrl-btn play-btn" onclick="readPoemAloud()">🔊 Read Aloud</button>
+            <button class="poem-ctrl-btn stop-btn" onclick="stopSpeech()">⏹ Stop</button>
+          </div>
+          <div class="poem-content-area" id="poem-content-area">
+            <!-- Populated by JS -->
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -551,9 +621,11 @@
         <h4>Quick Links</h4>
         <ul>
           <li><a href="#learn">Learning</a></li>
+          <li><a href="#alphabet-garden">Alphabets</a></li>
           <li><a href="#games">Games</a></li>
-          <li><a href="#reading">Reading Zone</a></li>
           <li><a href="#story-theatre">Story Theatre</a></li>
+          <li><a href="#rhyme-zone">Poems</a></li>
+          <li><a href="#reading">Reading Zone</a></li>
           <li><a href="#rewards">My Rewards</a></li>
         </ul>
       </div>

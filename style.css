@@ -2363,3 +2363,305 @@ body.dark-mode .navbar {
 #theatre-mascot.big {
   transform: scale(2.5);
 }
+
+/* ============================================================
+   ALPHABET GARDEN
+   ============================================================ */
+.alphabet-section {
+  background: var(--bg);
+}
+
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.alphabet-card {
+  background: var(--surface);
+  border: 3.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+/* Alternate kid-friendly border colors */
+.alphabet-card:nth-child(4n+1) { border-color: rgba(255, 107, 157, 0.4); } /* Pink */
+.alphabet-card:nth-child(4n+2) { border-color: rgba(91, 164, 255, 0.4); }  /* Blue */
+.alphabet-card:nth-child(4n+3) { border-color: rgba(0, 194, 168, 0.4); }   /* Teal */
+.alphabet-card:nth-child(4n+4) { border-color: rgba(255, 179, 71, 0.4); }  /* Orange */
+
+.alphabet-card:hover {
+  transform: translateY(-8px) scale(1.06);
+}
+
+.alphabet-card:nth-child(4n+1):hover { border-color: var(--pink); box-shadow: 0 10px 20px rgba(255, 107, 157, 0.2); }
+.alphabet-card:nth-child(4n+2):hover { border-color: var(--blue); box-shadow: 0 10px 20px rgba(91, 164, 255, 0.2); }
+.alphabet-card:nth-child(4n+3):hover { border-color: var(--teal); box-shadow: 0 10px 20px rgba(0, 194, 168, 0.2); }
+.alphabet-card:nth-child(4n+4):hover { border-color: var(--orange); box-shadow: 0 10px 20px rgba(255, 179, 71, 0.2); }
+
+.card-letters {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--purple);
+  line-height: 1;
+}
+
+body.dark-mode .card-letters {
+  color: var(--purple-light);
+}
+
+.card-emoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.alphabet-card:hover .card-emoji {
+  transform: scale(1.25) rotate(8deg);
+}
+
+.card-word {
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+/* Card active scale effect */
+.alphabet-card.pop-active {
+  animation: cardPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes cardPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.18) rotate(-4deg); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================
+   POEMS SECTION (RHYME ZONE)
+   ============================================================ */
+.poems-section {
+  background: linear-gradient(135deg, #1C0A35 0%, #0D051A 100%);
+  color: #fff;
+}
+
+.poems-section .section-title,
+.poems-section .section-sub,
+.poems-section .section-tag {
+  color: #fff;
+}
+
+.poems-container {
+  max-width: 950px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  padding: 35px;
+  box-shadow: var(--shadow-xl);
+}
+
+.poem-tabs {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.poem-tab-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+  border: 2px solid transparent;
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.poem-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.poem-tab-btn.active {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple-light);
+  box-shadow: 0 0 20px rgba(124, 92, 191, 0.6);
+}
+
+.poem-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 768px) {
+  .poem-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.poem-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 15px;
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+}
+
+.poem-sidebar-btn {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: none;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.poem-sidebar-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.poem-sidebar-btn.active {
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.4);
+}
+
+.poem-display {
+  background: var(--bg);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 30px;
+  border: 6px solid var(--purple-light);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 400px;
+  transition: background 0.4s, border-color 0.4s, color 0.4s;
+}
+
+body.dark-mode .poem-display {
+  background: var(--surface);
+  border-color: var(--purple);
+}
+
+.poem-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.poem-ctrl-btn {
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.poem-ctrl-btn.play-btn {
+  background: var(--green);
+  color: #fff;
+}
+
+.poem-ctrl-btn.play-btn:hover {
+  background: #3c926c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(76, 175, 130, 0.4);
+}
+
+.poem-ctrl-btn.stop-btn {
+  background: var(--red);
+  color: #fff;
+}
+
+.poem-ctrl-btn.stop-btn:hover {
+  background: #e25454;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(255, 107, 107, 0.4);
+}
+
+.poem-content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.poem-header h3 {
+  font-family: var(--font-main);
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--purple);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+body.dark-mode .poem-header h3 {
+  color: var(--purple-light);
+}
+
+.poem-body {
+  font-size: 1.35rem;
+  line-height: 2;
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: pre-line;
+}
+
+.poem-line {
+  margin-bottom: 6px;
+}
+
+.poem-footer {
+  border-top: 2.5px dashed var(--border);
+  padding-top: 20px;
+  font-size: 1rem;
+}
+
+.poem-footer strong {
+  color: var(--purple);
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+body.dark-mode .poem-footer strong {
+  color: var(--purple-light);
+}

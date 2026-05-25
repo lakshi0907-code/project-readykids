@@ -48,6 +48,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Stories
   loadStory(0, document.querySelector('.story-tab.active'));
 
+  // Initialize Alphabet Garden & Poem Box
+  initAlphabetGarden();
+  switchPoemLanguage('english');
+
   // Global Event Listeners
   window.addEventListener('mousemove', handleRulerMove);
   window.addEventListener('scroll', handleScroll);
@@ -700,12 +704,29 @@ const theatreItems = [
   { name: "Lion", category: "Animal", icon: "🦁", fact: "The King of the Jungle!" },
   { name: "Elephant", category: "Animal", icon: "🐘", fact: "The largest land animal!" },
   { name: "Monkey", category: "Animal", icon: "🐒", fact: "Loves to swing on trees!" },
+  { name: "Giraffe", category: "Animal", icon: "🦒", fact: "Has a very long neck to reach high leaves!" },
+  { name: "Tiger", category: "Animal", icon: "🐯", fact: "A powerful wild cat with beautiful stripes!" },
+  { name: "Panda", category: "Animal", icon: "🐼", fact: "Loves to eat bamboo and sleep all day!" },
   { name: "Apple", category: "Fruit", icon: "🍎", fact: "An apple a day keeps the doctor away!" },
   { name: "Banana", category: "Fruit", icon: "🍌", fact: "A great source of energy!" },
   { name: "Strawberry", category: "Fruit", icon: "🍓", fact: "Sweet and delicious!" },
+  { name: "Orange", category: "Fruit", icon: "🍊", fact: "Juicy and full of Vitamin C!" },
+  { name: "Grapes", category: "Fruit", icon: "🍇", fact: "Grow in clusters and can be purple or green!" },
+  { name: "Watermelon", category: "Fruit", icon: "🍉", fact: "Super refreshing and mostly made of water!" },
   { name: "Eagle", category: "Bird", icon: "🦅", fact: "A powerful bird of prey!" },
   { name: "Owl", category: "Bird", icon: "🦉", fact: "Very wise and active at night!" },
-  { name: "Parrot", category: "Bird", icon: "🦜", fact: "Can mimic human speech!" }
+  { name: "Parrot", category: "Bird", icon: "🦜", fact: "Can mimic human speech!" },
+  { name: "Penguin", category: "Bird", icon: "🐧", fact: "A flightless bird that is an excellent swimmer!" },
+  { name: "Peacock", category: "Bird", icon: "🦚", fact: "Has beautiful and colorful feathers!" },
+  { name: "Flamingo", category: "Bird", icon: "🦩", fact: "Stands on one leg and is pink!" },
+  { name: "Red", category: "Color", icon: "🔴", fact: "The color of fire engines and sweet strawberries!" },
+  { name: "Blue", category: "Color", icon: "🔵", fact: "The color of the clear sky and the deep ocean!" },
+  { name: "Green", category: "Color", icon: "🟢", fact: "The color of fresh grass and leaves on trees!" },
+  { name: "Yellow", category: "Color", icon: "🟡", fact: "The color of the bright sun and ripe bananas!" },
+  { name: "Circle", category: "Shape", icon: "⭕", fact: "Perfect-ly round like a wheel or a coin!" },
+  { name: "Square", category: "Shape", icon: "⬛", fact: "Has four equal sides and four square corners!" },
+  { name: "Triangle", category: "Shape", icon: "🔺", fact: "Has three sides and three sharp corners!" },
+  { name: "Star", category: "Shape", icon: "⭐", fact: "Has five points and shines brightly in the sky!" }
 ];
 
 function showTheatreItem() {
@@ -959,6 +980,8 @@ function openSubject(subject) {
   const gamesSection = document.getElementById('games');
   const readingSection = document.getElementById('reading');
   const theatreSection = document.getElementById('story-theatre');
+  const alphabetSection = document.getElementById('alphabet-garden');
+  const poemSection = document.getElementById('rhyme-zone');
 
   if (subject === 'reading') {
     readingSection.scrollIntoView({ behavior: 'smooth' });
@@ -974,5 +997,212 @@ function openSubject(subject) {
     gamesSection.scrollIntoView({ behavior: 'smooth' });
   } else if (subject === 'rewards') {
     document.getElementById('rewards').scrollIntoView({ behavior: 'smooth' });
+  } else if (subject === 'alphabet') {
+    if (alphabetSection) alphabetSection.scrollIntoView({ behavior: 'smooth' });
+  } else if (subject === 'poem') {
+    if (poemSection) poemSection.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+/* ============================================================
+   ALPHABET GARDEN SECTION
+   ============================================================ */
+const alphabetData = [
+  { letter: "A", word: "Apple", emoji: "🍎" },
+  { letter: "B", word: "Ball", emoji: "⚽" },
+  { letter: "C", word: "Cat", emoji: "🐱" },
+  { letter: "D", word: "Dog", emoji: "🐶" },
+  { letter: "E", word: "Elephant", emoji: "🐘" },
+  { letter: "F", word: "Fish", emoji: "🐟" },
+  { letter: "G", word: "Grapes", emoji: "🍇" },
+  { letter: "H", word: "Horse", emoji: "🐴" },
+  { letter: "I", word: "Ice Cream", emoji: "🍦" },
+  { letter: "J", word: "Jug", emoji: "🏺" },
+  { letter: "K", word: "Kite", emoji: "🪁" },
+  { letter: "L", word: "Lion", emoji: "🦁" },
+  { letter: "M", word: "Monkey", emoji: "🐒" },
+  { letter: "N", word: "Nest", emoji: "🪹" },
+  { letter: "O", word: "Orange", emoji: "🍊" },
+  { letter: "P", word: "Parrot", emoji: "🦜" },
+  { letter: "Q", word: "Queen", emoji: "👸" },
+  { letter: "R", word: "Rabbit", emoji: "🐰" },
+  { letter: "S", word: "Sun", emoji: "☀️" },
+  { letter: "T", word: "Tiger", emoji: "🐯" },
+  { letter: "U", word: "Umbrella", emoji: "☂️" },
+  { letter: "V", word: "Violin", emoji: "🎻" },
+  { letter: "W", word: "Watermelon", emoji: "🍉" },
+  { letter: "X", word: "Xylophone", emoji: "🪘" },
+  { letter: "Y", word: "Yak", emoji: "🐂" },
+  { letter: "Z", word: "Zebra", emoji: "🦓" }
+];
+
+function initAlphabetGarden() {
+  const grid = document.getElementById('alphabet-grid');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+  alphabetData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'alphabet-card';
+    card.innerHTML = `
+      <div class="card-letters">${item.letter} ${item.letter.toLowerCase()}</div>
+      <div class="card-emoji">${item.emoji}</div>
+      <div class="card-word">${item.word}</div>
+    `;
+    card.onclick = () => {
+      card.classList.add('pop-active');
+      setTimeout(() => card.classList.remove('pop-active'), 500);
+      speakAlphabet(item.letter, item.word);
+    };
+    grid.appendChild(card);
+  });
+}
+
+function speakAlphabet(letter, word) {
+  stopSpeech();
+  speakText(`Big ${letter}, small ${letter.toLowerCase()}. ${letter} is for ${word}.`);
+}
+
+/* ============================================================
+   POEM BOX SECTION
+   ============================================================ */
+const poems = {
+  english: [
+    {
+      title: "Johny Johny Yes Papa",
+      lyrics: "Johny, Johny, Yes, Papa?\nEating sugar? No, Papa.\nTelling lies? No, Papa.\nOpen your mouth, Ha! Ha! Ha!",
+      vocab: ["eating", "sugar", "telling", "lies"]
+    },
+    {
+      title: "Twinkle Twinkle Little Star",
+      lyrics: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are!",
+      vocab: ["twinkle", "wonder", "world", "diamond"]
+    },
+    {
+      title: "Humpty Dumpty",
+      lyrics: "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men,\nCouldn't put Humpty together again.",
+      vocab: ["dumpty", "horses", "together", "again"]
+    }
+  ],
+  hindi: [
+    {
+      title: "आलू कचालू (Aloo Kachaloo)",
+      lyrics: "आलू कचालू बेटा कहाँ गए थे?\nबंदर की झोपड़ी में सो रहे थे।\nबंदर ने लात मारी रो रहे थे।\nमम्मी ने प्यार किया हँस रहे थे।\n\n(Aloo kachaloo beta kahan gaye the?\nBandar ki jhopdi mein so rahe the.\nBandar ne laat maari ro rahe the.\nMummy ne pyar kiya hans rahe the.)",
+      vocab: ["कहाँ (Where)", "झोपड़ी (Hut)", "रो (Crying)", "हँस (Laughing)"]
+    },
+    {
+      title: "घोड़े की दुम पर (Ghode Ki Dum Par)",
+      lyrics: "लकड़ी की काठी, काठी पे घोड़ा,\nघोड़े की दुम पे जो मारा हथौड़ा,\nदौड़ा दौड़ा दौड़ा घोड़ा दुम उठा के दौड़ा!\n\n(Lakdi ki kathi, kathi pe ghoda,\nGhode ki dum pe jo mara hathoda,\nDauda dauda dauda ghoda dum utha ke dauda!)",
+      vocab: ["लकड़ी (Wood)", "घोड़ा (Horse)", "हथौड़ा (Hammer)", "दौड़ा (Ran)"]
+    },
+    {
+      title: "चंदा मामा दूर के (Chanda Mama)",
+      lyrics: "चंदा मामा दूर के, पुए पकाएं बूर के।\nआप खाएं थाली में, मुन्ने को दें प्याली में।\nप्याली गई टूट, मुन्ना गया रूठ!\nलाएंगे नई प्यालियां, बजा बजा के तालियां!\n\n(Chanda mama door ke, pua pakaye boor ke.\nAap khayein thaali mein, munne ko dein pyaali mein.\nPyaali gayi toot, munna gaya rooth!\nLayenge nayi pyaaliyan, baja baja ke taaliyan!)",
+      vocab: ["चंदा मामा (Moon)", "थाली (Plate)", "रूठ (Angry)", "तालियां (Clapping)"]
+    }
+  ]
+};
+
+let currentPoemLanguage = 'english';
+let currentPoemIndex = 0;
+
+function switchPoemLanguage(lang) {
+  currentPoemLanguage = lang;
+  currentPoemIndex = 0;
+  stopSpeech();
+
+  const engTab = document.getElementById('poem-tab-english');
+  const hinTab = document.getElementById('poem-tab-hindi');
+  if (engTab && hinTab) {
+    if (lang === 'english') {
+      engTab.classList.add('active');
+      hinTab.classList.remove('active');
+    } else {
+      hinTab.classList.add('active');
+      engTab.classList.remove('active');
+    }
+  }
+
+  renderPoemSidebar();
+  loadPoem(0);
+}
+
+function renderPoemSidebar() {
+  const sidebar = document.getElementById('poem-sidebar');
+  if (!sidebar) return;
+
+  sidebar.innerHTML = '';
+  const list = poems[currentPoemLanguage];
+  list.forEach((poem, index) => {
+    const btn = document.createElement('button');
+    btn.className = `poem-sidebar-btn ${index === currentPoemIndex ? 'active' : ''}`;
+    btn.innerText = poem.title;
+    btn.onclick = () => {
+      stopSpeech();
+      document.querySelectorAll('.poem-sidebar-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      loadPoem(index);
+    };
+    sidebar.appendChild(btn);
+  });
+}
+
+function loadPoem(index) {
+  currentPoemIndex = index;
+  const poem = poems[currentPoemLanguage][index];
+  const contentArea = document.getElementById('poem-content-area');
+  if (!contentArea) return;
+
+  const lines = poem.lyrics.split('\n').map(line => `<div class="poem-line">${line}</div>`).join('');
+
+  contentArea.innerHTML = `
+    <div class="poem-header">
+      <h3>${poem.title}</h3>
+    </div>
+    <div class="poem-body">${lines}</div>
+    <div class="poem-footer">
+      <strong>Fun Words:</strong>
+      <div class="vocab-list">
+        ${poem.vocab.map(v => `<span class="vocab-tag">${v}</span>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function readPoemAloud() {
+  stopSpeech();
+  const poem = poems[currentPoemLanguage][currentPoemIndex];
+  if (!poem) return;
+
+  // Speak Devanagari lines for Hindi to keep it clean, otherwise read normally
+  let linesToSpeak = poem.lyrics.split('\n')
+    .filter(line => !line.trim().startsWith('('))
+    .join('\n');
+
+  if (currentPoemLanguage === 'hindi') {
+    speakTextCustom(linesToSpeak, 'hi-IN');
+  } else {
+    speakTextCustom(linesToSpeak, 'en-US');
+  }
+}
+
+function speakTextCustom(text, langCode) {
+  if ('speechSynthesis' in window) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.85;
+    utterance.pitch = 1.1;
+    utterance.lang = langCode;
+
+    // Select the best voice matching langCode
+    const voices = window.speechSynthesis.getVoices();
+    const voice = voices.find(v => v.lang.startsWith(langCode));
+    if (voice) {
+      utterance.voice = voice;
+    }
+
+    speechInstance = utterance;
+    window.speechSynthesis.speak(utterance);
+  } else {
+    alert("Sorry, your browser doesn't support text-to-speech.");
   }
 }
