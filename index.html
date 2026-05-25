@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadyKids - Learning Made Easy & Fun!</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ===== READING RULER ===== -->
+  <div id="reading-ruler"></div>
+
+  <!-- ===== COLOR OVERLAY ===== -->
+  <div id="color-overlay"></div>
+
+
+
+  <!-- ===== ACCESSIBILITY TOOLBAR ===== -->
+  <div id="a11y-toolbar" class="a11y-toolbar">
+    <button id="toolbar-toggle" class="toolbar-toggle" aria-label="Toggle Accessibility Toolbar"
+      title="Accessibility Tools">
+      <span class="toolbar-icon">♿</span>
+    </button>
+    <div class="toolbar-panel" id="toolbar-panel">
+      <h3 class="toolbar-title">Accessibility Tools</h3>
+      <div class="tool-group">
+        <label class="tool-label">Dyslexia Font</label>
+        <button class="tool-btn toggle-btn" id="dyslexia-font-btn" onclick="toggleDyslexiaFont()">OFF</button>
+      </div>
+
+
+
+      <div class="tool-group">
+        <label class="tool-label">Dark Mode</label>
+        <button class="tool-btn toggle-btn" id="dark-mode-btn" onclick="toggleDarkMode()">OFF</button>
+      </div>
+
+      <div class="tool-group">
+        <label class="tool-label">High Contrast</label>
+        <button class="tool-btn toggle-btn" id="contrast-btn" onclick="toggleHighContrast()">OFF</button>
+      </div>
+
+      <div class="tool-group">
+        <label class="tool-label">Text Size</label>
+        <div class="btn-row">
+          <button class="tool-btn sm-btn" onclick="changeTextSize(-1)">A−</button>
+          <button class="tool-btn sm-btn" onclick="changeTextSize(1)">A+</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <label class="tool-label">Letter Spacing</label>
+        <div class="btn-row">
+          <button class="tool-btn sm-btn" onclick="changeLetterSpacing(-0.5)">−</button>
+          <button class="tool-btn sm-btn" onclick="changeLetterSpacing(0.5)">+</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <label class="tool-label">Line Height</label>
+        <div class="btn-row">
+          <button class="tool-btn sm-btn" onclick="changeLineHeight(-0.1)">−</button>
+          <button class="tool-btn sm-btn" onclick="changeLineHeight(0.1)">+</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <label class="tool-label">Reading Ruler</label>
+        <button class="tool-btn toggle-btn" id="ruler-btn" onclick="toggleRuler()">OFF</button>
+      </div>
+
+
+
+      <div class="tool-group">
+        <label class="tool-label">Color Overlay</label>
+        <div class="color-swatches">
+          <button class="swatch" style="background:#FFF8DC;" onclick="setOverlay('cream')" title="Cream"></button>
+          <button class="swatch" style="background:#D0E8FF;" onclick="setOverlay('blue')" title="Sky Blue"></button>
+          <button class="swatch" style="background:#FFD6E0;" onclick="setOverlay('pink')" title="Pink"></button>
+          <button class="swatch" style="background:#C8F5D0;" onclick="setOverlay('mint')" title="Mint"></button>
+          <button class="swatch" style="background:#FFFF00;" onclick="setOverlay('bright-yellow')" title="Bright Yellow"></button>
+          <button class="swatch" style="background:#FF8C00;" onclick="setOverlay('bright-orange')" title="Bright Orange"></button>
+          <button class="swatch" style="background:#00FFFF;" onclick="setOverlay('bright-cyan')" title="Bright Cyan"></button>
+          <button class="swatch swatch-off" onclick="setOverlay('none')" title="Off">✕</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <label class="tool-label">Read Aloud</label>
+        <button class="tool-btn" onclick="readPageAloud()">🔊 Speak</button>
+        <button class="tool-btn" onclick="stopSpeech()">⏹ Stop</button>
+      </div>
+
+      <div class="tool-group">
+        <button class="tool-btn reset-btn" onclick="resetSettings()">🔄 Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🌟</span>
+      <span class="logo-text">ReadyKids</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#learn">Learn</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#reading">Reading Zone</a></li>
+      <li><a href="#story-theatre">Theatre</a></li>
+      <li><a href="#rewards">Rewards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-blobs">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+    </div>
+    <div class="floating-stars">
+      <span class="star s1">⭐</span>
+      <span class="star s2">✨</span>
+      <span class="star s3">🌟</span>
+      <span class="star s4">⭐</span>
+      <span class="star s5">✨</span>
+      <span class="star s6">💫</span>
+    </div>
+    <div class="hero-content fade-in">
+      <div class="hero-badge">🎉 Made for every learner</div>
+      <h1 class="hero-heading">Learning Made <span class="highlight">Easy</span> &amp; <span
+          class="highlight2">Fun!</span></h1>
+      <p class="hero-sub">A magical place where every child discovers the joy of reading — at their own pace, in their
+        own way. No pressure, just pure learning joy! 🦋</p>
+      <div class="hero-buttons">
+        <button class="btn-primary ripple"
+          onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">
+          Start Learning 🚀
+        </button>
+        <button class="btn-secondary ripple"
+          onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+          Play Games 🎮
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="12500">0</span><span class="stat-label">Happy
+            Learners</span></div>
+        <div class="stat"><span class="stat-num" data-target="98">0</span><span class="stat-label">% Love It</span>
+        </div>
+        <div class="stat"><span class="stat-num" data-target="50">0</span><span class="stat-label">+ Activities</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="hero-mascot">🦄</div>
+      <div class="cloud cloud1">☁️</div>
+      <div class="cloud cloud2">☁️</div>
+    </div>
+  </section>
+
+  <!-- ===== LEARNING CARDS ===== -->
+  <section class="section learn-section" id="learn">
+    <div class="section-header reveal">
+      <span class="section-tag">📚 Explore</span>
+      <h2 class="section-title">Choose Your Adventure!</h2>
+      <p class="section-sub">Pick a topic and start your magical learning journey today.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="learn-card reveal" style="--delay:0.1s" data-subject="reading">
+        <div class="card-icon">📖</div>
+        <h3>Reading</h3>
+        <p>Discover amazing stories and level up your reading skills!</p>
+        <div class="card-tag">Beginner Friendly</div>
+        <button class="card-btn ripple" onclick="openSubject('reading')">Let's Read! →</button>
+      </div>
+      <div class="learn-card reveal" style="--delay:0.2s" data-subject="spelling">
+        <div class="card-icon">✏️</div>
+        <h3>Spelling</h3>
+        <p>Build words letter by letter and become a spelling superstar!</p>
+        <div class="card-tag">Interactive</div>
+        <button class="card-btn ripple" onclick="openSubject('spelling')">Start Spelling! →</button>
+      </div>
+      <div class="learn-card reveal" style="--delay:0.3s" data-subject="math">
+        <div class="card-icon">🔢</div>
+        <h3>Math</h3>
+        <p>Numbers are fun! Count, add, and solve colorful puzzles!</p>
+        <div class="card-tag">Visual Learning</div>
+        <button class="card-btn ripple" onclick="openSubject('math')">Explore Math! →</button>
+      </div>
+      <div class="learn-card reveal" style="--delay:0.4s" data-subject="story">
+        <div class="card-icon">🎭</div>
+        <h3>Story Theatre</h3>
+        <p>Sit back and listen to magical tales with auto-read and animations!</p>
+        <div class="card-tag">Automated Audio</div>
+        <button class="card-btn ripple" onclick="openSubject('story')">Enter Theatre! →</button>
+      </div>
+      <div class="learn-card reveal" style="--delay:0.5s" data-subject="games">
+        <div class="card-icon">🎯</div>
+        <h3>Word Games</h3>
+        <p>Play exciting games that make learning feel like play!</p>
+        <div class="card-tag">Super Fun</div>
+        <button class="card-btn ripple"
+          onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Play Now! →</button>
+      </div>
+      <div class="learn-card reveal" style="--delay:0.6s" data-subject="rewards">
+        <div class="card-icon">🏆</div>
+        <h3>My Rewards</h3>
+        <p>See your amazing progress and collect shiny badges & trophies!</p>
+        <div class="card-tag">Collect Badges</div>
+        <button class="card-btn ripple"
+          onclick="document.getElementById('rewards').scrollIntoView({behavior:'smooth'})">My Progress! →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GAMES SECTION ===== -->
+  <section class="section games-section" id="games">
+    <div class="section-header reveal">
+      <span class="section-tag">🎮 Play & Learn</span>
+      <h2 class="section-title">Fun Learning Games!</h2>
+      <p class="section-sub">Games that make your brain stronger while having a blast!</p>
+    </div>
+
+    <!-- Game Tabs -->
+    <div class="game-tabs reveal">
+      <button class="tab-btn active" onclick="showGame('wordmatch')">🔤 Word Match</button>
+      <button class="tab-btn" onclick="showGame('memory')">🃏 Memory Cards</button>
+      <button class="tab-btn" onclick="showGame('puzzle')">🧩 Letter Puzzle</button>
+      <button class="tab-btn" onclick="showGame('math')">🔢 Math Fun</button>
+    </div>
+
+    <!-- Word Match Game -->
+    <div class="game-container active" id="game-wordmatch">
+      <div class="game-header">
+        <h3>🔤 Word Match</h3>
+        <div class="score-box">Score: <span id="wm-score">0</span></div>
+      </div>
+      <p class="game-instructions">Match each word to the right picture! Tap a word then tap a picture.</p>
+      <div class="wm-game-area" id="wm-game-area">
+        <!-- Populated by JS -->
+      </div>
+      <button class="game-btn ripple" onclick="initWordMatch()">🔄 New Round</button>
+      <div class="game-feedback" id="wm-feedback"></div>
+    </div>
+
+    <!-- Memory Cards Game -->
+    <div class="game-container" id="game-memory">
+      <div class="game-header">
+        <h3>🃏 Memory Cards</h3>
+        <div class="score-box">Pairs: <span id="mem-score">0</span>/6</div>
+      </div>
+      <p class="game-instructions">Flip two cards at a time. Find matching pairs!</p>
+      <div class="memory-grid" id="memory-grid">
+        <!-- Populated by JS -->
+      </div>
+      <button class="game-btn ripple" onclick="initMemory()">🔄 New Game</button>
+      <div class="game-feedback" id="mem-feedback"></div>
+    </div>
+
+    <!-- Letter Puzzle Game -->
+    <div class="game-container" id="game-puzzle">
+      <div class="game-header">
+        <h3>🧩 Letter Puzzle</h3>
+        <div class="score-box">Score: <span id="puz-score">0</span></div>
+      </div>
+      <p class="game-instructions">Arrange the letters to spell the word shown by the picture!</p>
+      <div class="puzzle-area">
+        <div class="puzzle-hint" id="puzzle-hint">🐱</div>
+        <div class="puzzle-hint-word" id="puzzle-hint-word">Can you spell this animal?</div>
+        <div class="puzzle-letters" id="puzzle-letters"></div>
+        <div class="puzzle-answer" id="puzzle-answer">
+          <!-- Answer slots populated by JS -->
+        </div>
+        <button class="game-btn ripple" onclick="checkPuzzle()">✅ Check Answer</button>
+        <button class="game-btn secondary ripple" onclick="initPuzzle()">🔄 New Word</button>
+      </div>
+      <div class="game-feedback" id="puz-feedback"></div>
+    </div>
+
+    <!-- Math Fun Game -->
+    <div class="game-container" id="game-math">
+      <div class="game-header">
+        <h3>🔢 Math Fun</h3>
+        <div class="score-box">Score: <span id="math-score">0</span></div>
+      </div>
+      <p class="game-instructions">Solve the math problem by tapping the correct answer!</p>
+      <div class="math-area">
+        <div class="math-problem" id="math-problem">5 + 3 = ?</div>
+        <div class="math-options" id="math-options">
+          <!-- Populated by JS -->
+        </div>
+        <button class="game-btn ripple" onclick="initMath()">🔄 New Problem</button>
+      </div>
+      <div class="game-feedback" id="math-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ===== TREATURE (LEARNING ZONE) ===== -->
+  <section class="section theatre-section" id="story-theatre">
+    <div class="section-header reveal">
+      <span class="section-tag">🎭 Treature</span>
+      <h2 class="section-title">The Learning Box</h2>
+      <p class="section-sub">Pick a picture to learn about animals, fruits, and birds!</p>
+    </div>
+    <div class="theatre-container reveal">
+      <div class="theatre-stage">
+        <div class="theatre-curtain left"></div>
+        <div class="theatre-curtain right"></div>
+        <div class="theatre-screen" id="theatre-screen">
+          <div class="theatre-mascot" id="theatre-mascot">🎨</div>
+          <div class="theatre-text" id="theatre-text">Welcome! Pick an item to see it in the Theatre...</div>
+          <div class="theatre-item-name" id="theatre-item-name"></div>
+        </div>
+      </div>
+      <div class="theatre-controls">
+        <button class="theatre-btn" onclick="showTheatreItem()">✨ Show Item</button>
+        <button class="theatre-btn" onclick="clearTheatre()">🧹 Clear Screen</button>
+        <div class="theatre-selector">
+          <select id="theatre-item-select" onchange="showTheatreItem()">
+            <optgroup label="Animals">
+              <option value="0">🦁 Lion</option>
+              <option value="1">🐘 Elephant</option>
+              <option value="2">🐒 Monkey</option>
+            </optgroup>
+            <optgroup label="Fruits">
+              <option value="3">🍎 Apple</option>
+              <option value="4">🍌 Banana</option>
+              <option value="5">🍓 Strawberry</option>
+            </optgroup>
+            <optgroup label="Birds">
+              <option value="6">🦅 Eagle</option>
+              <option value="7">🦉 Owl</option>
+              <option value="8">🦜 Parrot</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== READING ZONE (SKILL BUILDING) ===== -->
+  <section class="section reading-section" id="reading">
+    <div class="section-header reveal">
+      <span class="section-tag">📖 Reading Zone</span>
+      <h2 class="section-title">Let's Read Together!</h2>
+      <p class="section-sub">Comfortable reading with tools that help you shine.</p>
+    </div>
+    <div class="reading-zone reveal">
+      <div class="reading-controls">
+        <button class="read-ctrl-btn" onclick="readStoryAloud()">🔊 Read Aloud</button>
+        <button class="read-ctrl-btn" onclick="stopSpeech()">⏹ Stop</button>
+        <button class="read-ctrl-btn" onclick="increaseFontSize()">A+</button>
+        <button class="read-ctrl-btn" onclick="decreaseFontSize()">A−</button>
+      </div>
+      <div class="story-selector">
+        <button class="story-tab active" onclick="loadStory(0, this)">👠 Cinderella</button>
+        <button class="story-tab" onclick="loadStory(1, this)">🍎 Snow White</button>
+        <button class="story-tab" onclick="loadStory(2, this)">🐺 Red Riding Hood</button>
+        <button class="story-tab" onclick="loadStory(3, this)">🦆 Ugly Duckling</button>
+      </div>
+      <div class="reading-content" id="reading-content">
+        <!-- Loaded by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS SECTION ===== -->
+  <section class="section rewards-section" id="rewards">
+    <div class="section-header reveal">
+      <span class="section-tag">🏆 My Progress</span>
+      <h2 class="section-title">Look How Far You've Come!</h2>
+      <p class="section-sub">Every star you earn shows how amazing you are!</p>
+    </div>
+    <div class="progress-dashboard reveal">
+      <div class="total-progress-bar">
+        <div class="progress-fill" id="total-progress-fill" style="width: 0%"></div>
+        <span class="progress-text" id="total-progress-text">0% Overall Progress</span>
+      </div>
+      
+      <div class="progress-cards">
+        <!-- Word Match -->
+        <div class="progress-card">
+          <div class="card-icon">🔤</div>
+          <div class="card-info">
+            <h3>Word Match</h3>
+            <p><span id="wordmatch-count">0</span> Games Done</p>
+            <div class="card-stars">⭐ <span id="wordmatch-stars">0</span> Stars</div>
+          </div>
+        </div>
+        
+        <!-- Memory Cards -->
+        <div class="progress-card">
+          <div class="card-icon">🧠</div>
+          <div class="card-info">
+            <h3>Memory Cards</h3>
+            <p><span id="memory-count">0</span> Games Done</p>
+            <div class="card-stars">⭐ <span id="memory-stars">0</span> Stars</div>
+          </div>
+        </div>
+        
+        <!-- Letter Puzzle -->
+        <div class="progress-card">
+          <div class="card-icon">🧩</div>
+          <div class="card-info">
+            <h3>Letter Puzzle</h3>
+            <p><span id="puzzle-count">0</span> Games Done</p>
+            <div class="card-stars">⭐ <span id="puzzle-stars">0</span> Stars</div>
+          </div>
+        </div>
+        
+        <!-- Maths -->
+        <div class="progress-card">
+          <div class="card-icon">🔢</div>
+          <div class="card-info">
+            <h3>Maths</h3>
+            <p><span id="math-count">0</span> Games Done</p>
+            <div class="card-stars">⭐ <span id="math-stars">0</span> Stars</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="total-stars-large">
+        <span class="star-icon">✨</span>
+        <div class="total-stats">
+          <h2 id="grand-total-stars">0</h2>
+          <p>Total Stars Collected</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section testimonials-section" id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-tag">💬 Kind Words</span>
+      <h2 class="section-title">Families Love ReadyKids!</h2>
+    </div>
+    <div class="testimonials-carousel reveal">
+      <div class="testimonials-track" id="testimonials-track">
+        <div class="testimonial-card">
+          <div class="t-avatar">👩</div>
+          <p class="t-text">"My daughter used to cry before reading time. Now she runs to the tablet and asks to use
+            ReadyKids! The dyslexia font and read-aloud changed everything for us."</p>
+          <div class="t-name">Sarah M.</div>
+          <div class="t-role">Mother of Emma, age 8</div>
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-avatar">👨</div>
+          <p class="t-text">"The games make my son actually WANT to practice spelling. He's improved so much in 3
+            months. The rewards dashboard keeps him motivated every single day!"</p>
+          <div class="t-name">James T.</div>
+          <div class="t-role">Father of Liam, age 10</div>
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-avatar">👩‍🎓</div>
+          <p class="t-text">"As a special education teacher, I recommend ReadyKids to all my students' families. The
+            accessibility tools are thoughtfully designed and truly make a difference."</p>
+          <div class="t-name">Ms. Rivera</div>
+          <div class="t-role">Special Ed. Teacher, 12 years</div>
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-avatar">🧒</div>
+          <p class="t-text">"I love the word games and the unicorn! My favorite is the Memory Card game. I got all the
+            pairs today and the confetti came out! So cool!!!"</p>
+          <div class="t-name">Mia, age 9</div>
+          <div class="t-role">Student & ReadyKids Fan ⭐</div>
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevTestimonial()">←</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <button class="carousel-btn" onclick="nextTestimonial()">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="section-header reveal">
+      <span class="section-tag">💌 Get in Touch</span>
+      <h2 class="section-title">Say Hello!</h2>
+      <p class="section-sub">Have a question or idea? We'd love to hear from you!</p>
+    </div>
+    <div class="contact-wrapper reveal">
+      <div class="contact-deco">
+        <div class="contact-emoji">📬</div>
+        <p>We respond within<br /><strong>24 hours!</strong></p>
+        <div class="contact-facts">
+          <div>✅ Free to use</div>
+          <div>✅ No ads for kids</div>
+          <div>✅ Safe & private</div>
+        </div>
+      </div>
+      <form class="contact-form" id="contact-form" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <input type="text" id="f-name" placeholder=" " required />
+          <label for="f-name">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="f-email" placeholder=" " required />
+          <label for="f-email">Email Address</label>
+        </div>
+        <div class="form-group">
+          <textarea id="f-message" placeholder=" " rows="4" required></textarea>
+          <label for="f-message">Your Message</label>
+        </div>
+        <button type="submit" class="btn-primary ripple form-submit">Send Message 💌</button>
+        <div class="form-success" id="form-success">
+          <div class="success-icon">🎉</div>
+          <p>Message sent! We'll be in touch soon!</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-wave">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z" fill="var(--footer-bg)" />
+      </svg>
+    </div>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">🌟 ReadyKids</div>
+        <p>Making learning magical for every child, every day.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook" class="social-btn">📘</a>
+          <a href="#" aria-label="Instagram" class="social-btn">📸</a>
+          <a href="#" aria-label="Twitter" class="social-btn">🐦</a>
+          <a href="#" aria-label="YouTube" class="social-btn">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#learn">Learning</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#reading">Reading Zone</a></li>
+          <li><a href="#story-theatre">Story Theatre</a></li>
+          <li><a href="#rewards">My Rewards</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Accessibility</h4>
+        <ul>
+          <li><a href="#" onclick="toggleDyslexiaFont()">Dyslexia Font</a></li>
+          <li><a href="#" onclick="toggleDarkMode()">Dark Mode</a></li>
+          <li><a href="#" onclick="toggleHighContrast()">High Contrast</a></li>
+          <li><a href="#" onclick="readPageAloud()">Read Aloud</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">For Parents</a></li>
+          <li><a href="#">For Teachers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Made with ❤️ for every learner · © 2025 ReadyKids</p>
+    </div>
+  </footer>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
